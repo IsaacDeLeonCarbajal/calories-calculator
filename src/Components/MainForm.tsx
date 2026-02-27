@@ -1,27 +1,26 @@
-import type { ActionDispatch, ChangeEvent, FormEvent } from "react";
-import { useEffect, useMemo, useState } from "react";
+import type { ChangeEvent, FormEvent } from "react";
+import { useMemo, useState } from "react";
 
 import type { Activity } from "../Types";
 import { categories } from "../data/categories";
 import { parsers } from "../data/parsers";
-import type { ActivityAction } from "../reducers/activityReducer";
 import { createEmptyActivity } from "../utils";
+import { useActivity } from "../hooks/useActivity";
 
-type MainFormProps = {
-    activityDispatch: ActionDispatch<[action: ActivityAction]>;
-    selectedActivity?: Activity;
-    // TODO: Refactor to event onSubmit
-}
-
-export default function MainForm({ activityDispatch, selectedActivity }: MainFormProps) {
+export default function MainForm() {
+    const { activityState, activityDispatch } = useActivity();
     const [activity, setActivity] = useState<Activity>(createEmptyActivity());
 
-    useEffect(() => {
-        if (selectedActivity === undefined)
-            return;
+    const selectedActivity = useMemo(() => {
+        if (activityState.selected == null)
+            return undefined;
 
-        setActivity({ ...selectedActivity });
-    }, [selectedActivity]);
+        const selected = activityState.activities
+            .filter(activity => activity.id === activityState.selected)
+            .at(0);
+
+        setActivity({ ...selected! });
+    }, [activityState]);
 
     const isValid = useMemo(() => {
         return activity.category != 0 &&

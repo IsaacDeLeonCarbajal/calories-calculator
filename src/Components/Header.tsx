@@ -1,14 +1,14 @@
-import type { ActionDispatch } from "react";
 import { IconRestore } from "@tabler/icons-react";
 
-import type { ActivityAction } from "../reducers/activityReducer";
+import { useActivity } from "../hooks/useActivity";
 
 type HeaderProps = {
     emptyList: boolean;
-    activityDispatch: ActionDispatch<[action: ActivityAction]>;
 };
 
-export default function Header({ emptyList, activityDispatch }: HeaderProps) {
+export default function Header({ emptyList }: HeaderProps) {
+    const { activityDispatch } = useActivity();
+
     return (
         <header className="items-center bg-lime-700 py-10 px-3">
             <div className="flex justify-between max-w-6xl mx-auto">

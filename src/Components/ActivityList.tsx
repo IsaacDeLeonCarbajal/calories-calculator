@@ -1,17 +1,19 @@
-import { useMemo, type ActionDispatch } from "react";
+import { useMemo } from "react";
 
 import type { Category } from "../Types";
-import type { ActivityAction, ActivityState } from "../reducers/activityReducer";
+import type { ActivityState } from "../reducers/activityReducer";
 import { categories } from "../data/categories";
 
 import ActivityItem from "./ActivityItem";
+import { useActivity } from "../hooks/useActivity";
 
 type ActivityListProps = {
     activities: ActivityState['activities'];
-    activityDispatch: ActionDispatch<[action: ActivityAction]>;
-}    
+}
 
-export default function ActivityList({ activities, activityDispatch }: ActivityListProps) {
+export default function ActivityList({ activities }: ActivityListProps) {
+    const { activityDispatch } = useActivity();
+
     const categoriesData = categories.reduce((prev, curr) => Object.assign(prev, { [curr.id]: curr }), {} as Record<Category['id'], Category>);
 
     const emptyList = useMemo(() => {
